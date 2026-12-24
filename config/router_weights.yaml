@@ -1,0 +1,40 @@
+# Axis scores 0–1 (higher = better). Tune from measured benchmarks.
+backends:
+  jev:
+    cost: 0.30
+    performance: 0.90
+    open_deploy: 0.0
+    latency:
+      generic_internet: 0.70
+      azure_colocated: 0.50
+  microsoft_decision_1:
+    cost: 0.85
+    performance: 0.75
+    open_deploy: 0.0
+    latency:
+      generic_internet: 0.55
+      azure_colocated: 0.90
+
+weights:
+  cost: 0.25
+  latency: 0.25
+  performance: 0.30
+  open_deploy: 0.20
+
+# Fast agentic routing: favor latency + cost; always deterministic (no softmax sampling).
+fast_decision:
+  weights:
+    cost: 0.20
+    latency: 0.45
+    performance: 0.25
+    open_deploy: 0.10
+  deterministic_routing: true
+  timeout_ms: 1500
+
+routing:
+  temperature: 0.15
+  deterministic_if_gap_above: 0.08
+
+policy:
+  act_threshold: 0.85
+  defer_threshold: 0.55

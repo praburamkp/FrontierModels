@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+*.egg-info/
+reports/
+docs/reports/frontier-report-*
+!docs/reports/README.md
+!docs/reports/sample-*
